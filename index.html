@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Task 1 — Comparative Charts</title>
+<style>
+:root{
+  --bg:#fff;--bg2:#f8f9fa;--bg3:#eefbf4;--card:#fff;
+  --text:#1a1a2e;--sub:#4a5568;
+  --accent:#2ecc71;--accent2:#27ae60;--accent3:#1e8449;
+  --green:#2d6a4f;--greenbg:#d8f3dc;
+  --red:#9b2335;--redbg:#ffe0e6;
+  --yellow:#7b5e00;--yellowbg:#fff3cd;
+  --purple:#6c3483;--purplebg:#f4ecf7;
+  --blue:#1a5276;--bluebg:#d6eaf8;
+  --border:#c8f0da;--shadow:0 2px 12px rgba(46,204,113,.1);--radius:12px;
+}
+[data-theme="dark"]{
+  --bg:#0d1117;--bg2:#161b22;--bg3:#0d2818;--card:#1c2128;
+  --text:#e6edf3;--sub:#8b949e;
+  --accent:#3fb950;--accent2:#2ea043;--accent3:#56d364;
+  --green:#56d364;--greenbg:#0d2818;
+  --red:#f85149;--redbg:#3d1414;
+  --yellow:#d29922;--yellowbg:#272115;
+  --purple:#bc8cff;--purplebg:#1f1035;
+  --blue:#58a6ff;--bluebg:#0c2340;
+  --border:#1f4d2e;--shadow:0 2px 12px rgba(0,0,0,.4);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;transition:background .3s,color .3s}
+
+/* HEADER */
+.header{background:var(--accent);color:#fff;padding:1.4rem 2rem;position:sticky;top:0;z-index:200;box-shadow:0 2px 16px rgba(46,204,113,.3)}
+.header-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.header h1{font-size:1.4rem;font-weight:700;line-height:1.3}
+.header p{font-size:.82rem;opacity:.9;margin-top:.2rem}
+.btn-theme{background:rgba(255,255,255,.2);border:none;color:#fff;padding:.45rem 1rem;border-radius:20px;cursor:pointer;font-size:.85rem;transition:.3s;white-space:nowrap}
+.btn-theme:hover{background:rgba(255,255,255,.35)}
+
+/* NAV */
+.nav{background:var(--bg2);border-bottom:2px solid var(--border);padding:.7rem 2rem;position:sticky;top:70px;z-index:190;overflow-x:auto}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;gap:.4rem;flex-wrap:nowrap;min-width:max-content}
+.nav-btn{background:var(--card);border:2px solid var(--border);color:var(--text);padding:.45rem .9rem;border-radius:8px;cursor:pointer;font-size:.8rem;font-weight:600;transition:.3s;white-space:nowrap}
+.nav-btn:hover,.nav-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* WRAP */
+.wrap{max-width:1100px;margin:0 auto;padding:1.5rem 2rem}
+.section{display:none;animation:fadeIn .4s}
+.section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem;margin-bottom:1.4rem;box-shadow:var(--shadow)}
+.card-title{font-size:1.05rem;font-weight:700;color:var(--accent2);margin-bottom:.9rem;display:flex;align-items:center;gap:.5rem}
+
+/* BOXES */
+.model-box{background:var(--bg3);border-left:4px solid var(--accent);padding:1.1rem 1.3rem;border-radius:8px;margin:.7rem 0;font-size:.93rem;line-height:1.9}
+.green-box{background:var(--greenbg);border-left:4px solid var(--green);padding:.9rem 1.1rem;border-radius:8px;margin:.7rem 0}
+.green-box strong{color:var(--green)}
+.red-box{background:var(--redbg);border-left:4px solid var(--red);padding:.9rem 1.1rem;border-radius:8px;margin:.7rem 0}
+.red-box strong{color:var(--red)}
+.yellow-box{background:var(--yellowbg);border-left:4px solid #f0a500;padding:.9rem 1.1rem;border-radius:8px;margin:.7rem 0}
+.yellow-box strong{color:var(--yellow)}
+.blue-box{background:var(--bluebg);border-left:4px solid var(--blue);padding:.9rem 1.1rem;border-radius:8px;margin:.7rem 0}
+.blue-box strong{color:var(--blue)}
+.purple-box{background:var(--purplebg);border-left:4px solid var(--purple);padding:.9rem 1.1rem;border-radius:8px;margin:.7rem 0}
+.purple-box strong{color:var(--purple)}
+
+/* TABLES */
+table{width:100%;border-collapse:collapse;margin:.7rem 0;font-size:.9rem}
+th{background:var(--accent2);color:#fff;padding:.6rem 1rem;text-align:left}
+td{padding:.55rem 1rem;border-bottom:1px solid var(--border)}
+tr:hover td{background:var(--bg2)}
+td:first-child{font-weight:600}
+
+/* VOCAB GRID */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.7rem;margin:.7rem 0}
+.vcard{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:.85rem;border-top:3px solid var(--accent)}
+.vcard strong{color:var(--accent2);display:block;margin-bottom:.35rem;font-size:.8rem;text-transform:uppercase;letter-spacing:.4px}
+.vcard span{display:block;font-size:.87rem;padding:.15rem 0;border-bottom:1px solid var(--border)}
+.vcard span:last-child{border:none}
+
+/* CHART SVG */
+.chart-wrap{background:var(--bg2);border:2px solid var(--border);border-radius:var(--radius);padding:1rem;margin:.7rem 0;overflow-x:auto;text-align:center}
+.chart-wrap svg{max-width:100%;height:auto}
+
+/* EXERCISES */
+.ex-header{background:var(--accent2);color:#fff;padding:.65rem 1.2rem;border-radius:8px 8px 0 0;font-weight:700;font-size:.9rem;margin-top:1.2rem}
+.ex-body{background:var(--bg2);border:1px solid var(--border);border-radius:0 0 8px 8px;padding:1.2rem;margin-bottom:1rem}
+.ex-q{margin:.7rem 0;padding:.75rem;background:var(--card);border-radius:8px;border-left:3px solid var(--accent)}
+.ex-q p{margin-bottom:.45rem;font-weight:600;font-size:.92rem}
+.ex-q .hint{font-weight:400;color:var(--sub);font-size:.85rem;margin-bottom:.45rem}
+
+/* INPUTS */
+input[type=text]{background:transparent;border:none;border-bottom:2px solid var(--accent);color:var(--text);padding:.15rem .35rem;font-size:.92rem;min-width:110px;outline:none;font-family:inherit}
+input[type=text]:focus{border-color:var(--accent2)}
+input[type=number]{width:52px;padding:.3rem;border-radius:6px;border:2px solid var(--border);background:var(--bg2);color:var(--text);text-align:center;font-size:.95rem;font-family:inherit}
+
+/* OPTIONS */
+.opt-list{list-style:none;margin:.4rem 0}
+.opt-list li{padding:.3rem .7rem;margin:.2rem 0;border-radius:6px;cursor:pointer;font-size:.9rem;border:1px solid var(--border);background:var(--card);transition:.2s;display:flex;align-items:center;gap:.5rem}
+.opt-list li:hover{border-color:var(--accent);background:var(--bg3)}
+.opt-list li.correct{background:var(--greenbg);border-color:var(--green);color:var(--green);pointer-events:none}
+.opt-list li.wrong{background:var(--redbg);border-color:var(--red);color:var(--red)}
+
+/* BUTTONS */
+.btn-check{background:var(--accent2);color:#fff;border:none;padding:.5rem 1.2rem;border-radius:8px;cursor:pointer;font-size:.87rem;font-weight:700;margin-top:.7rem;transition:.3s}
+.btn-check:hover{background:var(--accent3)}
+.btn-reveal{background:transparent;color:var(--accent2);border:2px solid var(--accent2);padding:.4rem .9rem;border-radius:8px;cursor:pointer;font-size:.83rem;font-weight:600;margin-top:.45rem;transition:.3s}
+.btn-reveal:hover{background:var(--accent2);color:#fff}
+
+/* FEEDBACK */
+.feedback{margin-top:.7rem;padding:.7rem 1rem;border-radius:8px;font-weight:600;display:none;font-size:.9rem}
+.feedback.show{display:block}
+.feedback.ok{background:var(--greenbg);color:var(--green)}
+.feedback.bad{background:var(--redbg);color:var(--red)}
+
+/* REVEAL */
+.answer-reveal{display:none;background:var(--greenbg);border-left:4px solid var(--green);padding:.85rem 1rem;border-radius:8px;margin-top:.45rem;font-size:.9rem;line-height:1.7}
+.answer-reveal.show{display:block}
+
+/* TEXTAREA */
+textarea.ans{width:100%;min-height:85px;padding:.7rem;border-radius:8px;border:2px solid var(--border);background:var(--bg2);color:var(--text);font-family:inherit;font-size:.9rem;resize:vertical;transition:.3s}
+textarea.ans:focus{border-color:var(--accent);outline:none}
+
+/* ORDER ROW */
+.ord-row{display:flex;align-items:center;gap:.7rem;background:var(--card);padding:.7rem;border-radius:8px;border:1px solid var(--border);margin-bottom:.45rem}
+
+/* CHECKLIST */
+.checklist{list-style:none}
+.checklist li{padding:.45rem .75rem;margin:.25rem 0;background:var(--bg2);border-radius:8px;display:flex;align-items:start;gap:.6rem;font-size:.9rem}
+.checklist li::before{content:"✓";color:var(--green);font-weight:700;flex-shrink:0;margin-top:.1rem}
+
+/* SCROLL TOP */
+.scroll-top{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--accent2);color:#fff;width:44px;height:44px;border-radius:50%;border:none;cursor:pointer;font-size:1.2rem;display:none;box-shadow:var(--shadow);z-index:300;align-items:center;justify-content:center;transition:.3s}
+.scroll-top.show{display:flex}
+.scroll-top:hover{background:var(--accent3);transform:translateY(-3px)}
+
+/* PILLS */
+.pill{display:inline-block;padding:.2rem .7rem;border-radius:12px;font-size:.75rem;font-weight:700;margin-right:.3rem}
+.pill-green{background:var(--greenbg);color:var(--green)}
+.pill-red{background:var(--redbg);color:var(--red)}
+.pill-blue{background:var(--bluebg);color:var(--blue)}
+.pill-purple{background:var(--purplebg);color:var(--purple)}
+
+/* HIGHLIGHT */
+.hl{color:var(--accent2);font-weight:700}
+.hl-red{color:var(--red);font-weight:700}
+
+@media(max-width:700px){
+  .header-inner{flex-direction:column;align-items:flex-start}
+  .wrap{padding:1rem}
+  .vgrid{grid-template-columns:1fr 1fr}
+  .header h1{font-size:1.15rem}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div>
+      <h1>📊 IELTS Task 1 — Comparative Charts</h1>
+      <p>Bar Charts · Pie Charts · Tables | Upper-Intermediate Guide</p>
+    </div>
+    <button class="btn-theme" onclick="toggleTheme()">🌓 Theme</button>
+  </div>
+</div>
+
+<div class="nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="show(0)">📖 What & Why</button>
+    <button class="nav-btn" onclick="show(1)">🏗️ Structure</button>
+    <button class="nav-btn" onclick="show(2)">📝 Language Bank</button>
+    <button class="nav-btn" onclick="show(3)">✅ Model: Bar Chart</button>
+    <button class="nav-btn" onclick="show(4)">✅ Model: Pie Chart</button>
+    <button class="nav-btn" onclick="show(5)">✅ Model: Table</button>
+    <button class="nav-btn" onclick="show(6)">💪 Practice Zone</button>
+    <button class="nav-btn" onclick="show(7)">📋 Checklist</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ═══════════════════════════════════════════
+     S0 — WHAT & WHY
+═══════════════════════════════════════════ -->
+<div class="section active" id="s0">
+
+  <div class="card">
+    <div class="card-title">📊 What Is a Comparative Chart?</div>
+    <p>A <strong>comparative chart</strong> shows data at <strong>ONE point in time</strong> (or a short snapshot period). There is <strong>no change over time</strong> to describe. Your job is to <strong>compare categories, groups, or countries</strong> with each other.</p>
+    <div class="yellow-box" style="margin-top:1rem">
+      <strong>⚠️ Key difference from change charts:</strong><br>
+      Change chart → describe UP or DOWN movement over years<br>
+      Comparative chart → describe HIGH vs LOW, MORE vs LESS, BIGGEST vs SMALLEST at one time
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📋 Three Types of Comparative Charts</div>
+    <table>
+      <tr><th>Type</th><th>What It Looks Like</th><th>Key Skill</th></tr>
+      <tr><td>📊 Bar Chart</td><td>Vertical or horizontal bars comparing categories</td><td>Compare lengths of bars, rank high to low</td></tr>
+      <tr><td>🥧 Pie Chart</td><td>Circle divided into slices (percentages)</td><td>Describe proportions, dominant segment</td></tr>
+      <tr><td>📋 Table</td><td>Rows and columns of numbers</td><td>Select key data, compare across rows/columns</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🎯 What Examiners Want to See</div>
+    <div class="vgrid">
+      <div class="vcard">
+        <strong>Task Achievement</strong>
+        <span>Overview with main pattern</span>
+        <span>Highest and lowest identified</span>
+        <span>Accurate numbers cited</span>
+      </div>
+      <div class="vcard">
+        <strong>Coherence</strong>
+        <span>Group similar data</span>
+        <span>Logical paragraph order</span>
+        <span>Clear transitions</span>
+      </div>
+      <div class="vcard">
+        <strong>Vocabulary</strong>
+        <span>Comparison language</span>
+        <span>Proportion phrases</span>
+        <span>No repeating words</span>
+      </div>
+      <div class="vcard">
+        <strong>Grammar</strong>
+        <span>Present simple or past</span>
+        <span>Comparative forms</span>
+        <span>Complex sentences</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⏱️ 20-Minute Plan</div>
+    <table>
+      <tr><th>Task</th><th>Time</th></tr>
+      <tr><td>Read the chart — find highest, lowest, similar groups</td><td>2–3 min</td></tr>
+      <tr><td>Plan your paragraphs</td><td>2 min</td></tr>
+      <tr><td>Write (150–180 words)</td><td>13 min</td></tr>
+      <tr><td>Check grammar, numbers, tense</td><td>2 min</td></tr>
+      <tr><td><strong>Total</strong></td><td><strong>20 min</strong></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🚫 Common Mistakes</div>
+    <div class="red-box"><strong>❌ Giving your opinion:</strong> "I think this data shows that..."<br>Just describe the data. No opinions ever.</div>
+    <div class="red-box"><strong>❌ Putting numbers in the overview:</strong> "Overall, the USA had 78% and Japan had 45%"<br>The overview = main patterns only, NO numbers.</div>
+    <div class="red-box"><strong>❌ Describing every single number:</strong> Listing 15 numbers without grouping = poor organisation.<br>Select the key data. Group similar things together.</div>
+    <div class="red-box"><strong>❌ Wrong tense:</strong> Use <strong>past tense</strong> for past data, <strong>present simple</strong> for general/current data.</div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════
+     S1 — STRUCTURE
+═══════════════════════════════════════════ -->
+<div class="section" id="s1">
+
+  <div class="card">
+    <div class="card-title">🏗️ 4-Paragraph Structure</div>
+    <table>
+      <tr><th>Para</th><th>Name</th><th>What to Write</th><th>Length</th></tr>
+      <tr><td>1</td><td><strong>Introduction</strong></td><td>Paraphrase the task — what the chart shows</td><td>1–2 sentences</td></tr>
+      <tr><td>2</td><td><strong>Overview</strong></td><td>2–3 main patterns — NO numbers</td><td>2–3 sentences</td></tr>
+      <tr><td>3</td><td><strong>Body 1</strong></td><td>Describe the higher / dominant group with data</td><td>4–5 sentences</td></tr>
+      <tr><td>4</td><td><strong>Body 2</strong></td><td>Describe the lower / secondary group with data</td><td>3–4 sentences</td></tr>
+    </table>
+    <div class="green-box" style="margin-top:.75rem">
+      <strong>✅ Golden rule:</strong> Introduction → Overview → Body 1 → Body 2. Never skip the overview.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">✍️ Introduction Templates</div>
+    <div class="model-box">
+      <strong>Template A (bar/pie):</strong><br>
+      The <span class="hl">[bar chart / pie chart]</span> shows <span class="hl">[what]</span> in <span class="hl">[place/category]</span> in <span class="hl">[year]</span>.
+    </div>
+    <div class="model-box">
+      <strong>Template B (comparison across countries):</strong><br>
+      The <span class="hl">[chart type]</span> compares <span class="hl">[what]</span> across <span class="hl">[number]</span> <span class="hl">[countries/categories]</span> in <span class="hl">[year]</span>.
+    </div>
+    <div class="model-box">
+      <strong>Template C (table):</strong><br>
+      The table provides data on <span class="hl">[topic]</span> in <span class="hl">[number]</span> different <span class="hl">[countries/cities]</span> in <span class="hl">[year]</span>.
+    </div>
+    <div class="yellow-box" style="margin-top:.75rem">
+      <strong>⚠️ Do NOT copy the task question word for word!</strong> Change at least 3 words.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔍 Overview Templates</div>
+    <div class="model-box">
+      <strong>Pattern 1 (one dominant, one lowest):</strong><br>
+      Overall, <span class="hl">[X]</span> recorded the highest figure, while <span class="hl">[Y]</span> had the lowest.
+    </div>
+    <div class="model-box">
+      <strong>Pattern 2 (general trend + exception):</strong><br>
+      Overall, the majority of <span class="hl">[categories]</span> showed <span class="hl">[pattern]</span>, with the notable exception of <span class="hl">[X]</span>.
+    </div>
+    <div class="model-box">
+      <strong>Pattern 3 (two clear groups):</strong><br>
+      Overall, <span class="hl">[X and Y]</span> significantly outperformed <span class="hl">[A and B]</span>, while <span class="hl">[Z]</span> fell somewhere in between.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📌 How to Group Data in Body Paragraphs</div>
+    <table>
+      <tr><th>Strategy</th><th>Example</th><th>Best For</th></tr>
+      <tr><td><strong>High → Low</strong></td><td>Body 1: top 3 countries | Body 2: bottom 3 countries</td><td>Bar charts, tables</td></tr>
+      <tr><td><strong>Major → Minor</strong></td><td>Body 1: biggest slice | Body 2: smaller slices</td><td>Pie charts</td></tr>
+      <tr><td><strong>Similar groups</strong></td><td>Body 1: countries with high X | Body 2: countries with low X</td><td>Any chart type</td></tr>
+    </table>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════
+     S2 — LANGUAGE BANK
+═══════════════════════════════════════════ -->
+<div class="section" id="s2">
+
+  <div class="card">
+    <div class="card-title">🔢 Describing Values</div>
+    <table>
+      <tr><th>Function</th><th>Phrases</th></tr>
+      <tr><td>Reporting a figure</td><td>stood at · accounted for · was recorded at · amounted to · reached</td></tr>
+      <tr><td>Percentage = part of whole</td><td>accounted for · made up · comprised · represented · constituted</td></tr>
+      <tr><td>A specific number</td><td>stood at · was · came in at · was recorded at</td></tr>
+    </table>
+    <div class="green-box">
+      <strong>Examples:</strong><br>
+      "The USA <strong>accounted for</strong> 45% of total spending."<br>
+      "Japan's figure <strong>stood at</strong> 32 million."<br>
+      "Transport <strong>comprised</strong> the largest share at 38%."
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⚖️ Comparison Language</div>
+    <div class="vgrid">
+      <div class="vcard">
+        <strong>Higher Than</strong>
+        <span>higher than</span>
+        <span>greater than</span>
+        <span>more than</span>
+        <span>exceeded</span>
+        <span>surpassed</span>
+        <span>was superior to</span>
+      </div>
+      <div class="vcard">
+        <strong>Lower Than</strong>
+        <span>lower than</span>
+        <span>less than</span>
+        <span>below</span>
+        <span>fell short of</span>
+        <span>was inferior to</span>
+        <span>was considerably less</span>
+      </div>
+      <div class="vcard">
+        <strong>Equal / Similar</strong>
+        <span>similar to</span>
+        <span>comparable with</span>
+        <span>roughly equal to</span>
+        <span>approximately the same as</span>
+        <span>mirrored</span>
+      </div>
+      <div class="vcard">
+        <strong>Ranking</strong>
+        <span>the highest / lowest</span>
+        <span>the most / least</span>
+        <span>ranked first / last</span>
+        <span>came in second</span>
+        <span>by far the highest</span>
+        <span>the second highest</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📐 Quantifying Differences</div>
+    <table>
+      <tr><th>Difference</th><th>Language</th><th>Example</th></tr>
+      <tr><td>Exact gap</td><td>by [number]</td><td>"higher by 15 percentage points"</td></tr>
+      <tr><td>Ratio</td><td>twice / three times as much as</td><td>"almost twice as high as Germany"</td></tr>
+      <tr><td>Big difference</td><td>significantly / considerably / substantially</td><td>"significantly higher than Canada"</td></tr>
+      <tr><td>Small difference</td><td>slightly / marginally / a little</td><td>"slightly more than France"</td></tr>
+      <tr><td>Approximate</td><td>approximately / roughly / around / about</td><td>"around 45% of the total"</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🥧 Pie Chart Proportion Language</div>
+    <table>
+      <tr><th>Percentage Range</th><th>How to Describe It</th></tr>
+      <tr><td>Over 50%</td><td>the majority · more than half · the dominant share · over half</td></tr>
+      <tr><td>Around 25–50%</td><td>a significant proportion · nearly half · around a quarter/third</td></tr>
+      <tr><td>Around 10–25%</td><td>a notable share · a considerable minority · roughly one in five</td></tr>
+      <tr><td>Under 10%</td><td>a small fraction · a minor share · a negligible proportion</td></tr>
+      <tr><td>Exactly 50%</td><td>exactly half · an equal share</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔗 Linking Language</div>
+    <div class="vgrid">
+      <div class="vcard">
+        <strong>Contrast</strong>
+        <span>while / whereas</span>
+        <span>in contrast</span>
+        <span>on the other hand</span>
+        <span>by comparison</span>
+        <span>conversely</span>
+      </div>
+      <div class="vcard">
+        <strong>Adding</strong>
+        <span>in addition</span>
+        <span>furthermore</span>
+        <span>similarly</span>
+        <span>likewise</span>
+        <span>also</span>
+      </div>
+      <div class="vcard">
+        <strong>Moving to Next</strong>
+        <span>turning to...</span>
+        <span>regarding...</span>
+        <span>as for...</span>
+        <span>in terms of...</span>
+        <span>with respect to...</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🚫 Phrases to Avoid vs Use</div>
+    <table>
+      <tr><th>❌ Avoid</th><th>✅ Use Instead</th></tr>
+      <tr><td>"is very big"</td><td>"is significantly higher" / "is considerably larger"</td></tr>
+      <tr><td>"is a lot"</td><td>"accounted for a substantial proportion"</td></tr>
+      <tr><td>"In my opinion..."</td><td>Do not express opinions in Task 1</td></tr>
+      <tr><td>"The graph shows that..."</td><td>"The bar chart illustrates..." / "As shown in the chart..."</td></tr>
+      <tr><td>"There is 45%"</td><td>"stood at 45%" / "accounted for 45%"</td></tr>
+      <tr><td>Repeating "more" 5 times</td><td>Use: higher, greater, exceeded, surpassed, larger</td></tr>
+    </table>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════
+     S3 — MODEL: BAR CHART
+═══════════════════════════════════════════ -->
+<div class="section" id="s3">
+
+  <div class="card">
+    <div class="card-title">📊 The Chart — Study This First</div>
+
+    <div class="chart-wrap">
+      <svg viewBox="0 0 580 320" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,sans-serif">
+        <!-- axes -->
+        <line x1="70" y1="20" x2="70" y2="260" stroke="#888" stroke-width="2"/>
+        <line x1="70" y1="260" x2="555" y2="260" stroke="#888" stroke-width="2"/>
+        <!-- y labels -->
+        <text x="62" y="264" text-anchor="end" font-size="11" fill="#888">0</text>
+        <text x="62" y="215" text-anchor="end" font-size="11" fill="#888">20</text>
+        <text x="62" y="165" text-anchor="end" font-size="11" fill="#888">40</text>
+        <text x="62" y="115" text-anchor="end" font-size="11" fill="#888">60</text>
+        <text x="62" y="65" text-anchor="end" font-size="11" fill="#888">80</text>
+        <text x="62" y="22" text-anchor="end" font-size="11" fill="#888">100</text>
+        <!-- gridlines -->
+        <line x1="70" y1="212" x2="555" y2="212" stroke="#ddd" stroke-dasharray="3,3"/>
+        <line x1="70" y1="162" x2="555" y2="162" stroke="#ddd" stroke-dasharray="3,3"/>
+        <line x1="70" y1="112" x2="555" y2="112" stroke="#ddd" stroke-dasharray="3,3"/>
+        <line x1="70" y1="62" x2="555" y2="62" stroke="#ddd" stroke-dasharray="3,3"/>
+        <!-- bars: UK=78, USA=65, Japan=54, France=45, Brazil=30, India=22 -->
+        <!-- UK -->
+        <rect x="85" y="63" width="55" height="197" fill="#2ecc71"/>
+        <text x="112" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#2ecc71">78%</text>
+        <text x="112" y="278" text-anchor="middle" font-size="11" fill="#888">UK</text>
+        <!-- USA -->
+        <rect x="160" y="113" width="55" height="147" fill="#27ae60"/>
+        <text x="187" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="#27ae60">65%</text>
+        <text x="187" y="278" text-anchor="middle" font-size="11" fill="#888">USA</text>
+        <!-- Japan -->
+        <rect x="235" y="138" width="55" height="122" fill="#1e8449"/>
+        <text x="262" y="133" text-anchor="middle" font-size="11" font-weight="700" fill="#1e8449">54%</text>
+        <text x="262" y="278" text-anchor="middle" font-size="11" fill="#888">Japan</text>
+        <!-- France -->
+        <rect x="310" y="163" width="55" height="97" fill="#8e44ad"/>
+        <text x="337" y="158" text-anchor="middle" font-size="11" font-weight="700" fill="#8e44ad">45%</text>
+        <text x="337" y="278" text-anchor="middle" font-size="11" fill="#888">France</text>
+        <!-- Brazil -->
+        <rect x="385" y="213" width="55" height="47" fill="#e74c3c"/>
+        <text x="412" y="208" text-anchor="middle" font-size="11" font-weight="700" fill="#e74c3c">30%</text>
+        <text x="412" y="278" text-anchor="middle" font-size="11" fill="#888">Brazil</text>
+        <!-- India -->
+        <rect x="460" y="238" width="55" height="22" fill="#e67e22"/>
+        <text x="487" y="233" text-anchor="middle" font-size="11" font-weight="700" fill="#e67e22">22%</text>
+        <text x="487" y="278" text-anchor="middle" font-size="11" fill="#888">India</text>
+        <!-- title -->
+        <text x="310" y="305" text-anchor="middle" font-size="12" font-weight="700" fill="#555">Percentage of Adults Who Exercise Regularly (2022)</text>
+        <!-- y-axis label -->
+        <text x="18" y="150" text-anchor="middle" font-size="11" fill="#888" transform="rotate(-90,18,150)">% of adults</text>
+      </svg>
+    </div>
+
+    <div class="yellow-box">
+      <strong>Task:</strong> The bar chart shows the percentage of adults who exercise regularly in six countries in 2022. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">✅ Model Answer — Band 6.5–7.0</div>
+
+    <div class="model-box">
+      <strong>Introduction:</strong><br>
+      The bar chart compares the proportion of adults who exercise on a regular basis across six countries in 2022.
+    </div>
+    <div class="model-box">
+      <strong>Overview:</strong><br>
+      Overall, there were considerable differences in exercise rates between the six nations. The UK recorded the highest percentage, while India had the lowest figure by a significant margin.
+    </div>
+    <div class="model-box">
+      <strong>Body Paragraph 1 — Higher countries:</strong><br>
+      The UK had the greatest proportion of regularly exercising adults, at 78%, making it notably higher than all other countries shown. The USA came in second with 65%, followed by Japan at 54%. These three countries all recorded figures above 50%, suggesting that exercise is relatively widespread in these nations.
+    </div>
+    <div class="model-box">
+      <strong>Body Paragraph 2 — Lower countries:</strong><br>
+      In contrast, the remaining three countries fell below 50%. France accounted for 45% of adults exercising regularly, while Brazil's figure stood at 30%. India recorded the lowest proportion at just 22%, which was less than a third of the UK's figure. The gap between the highest and lowest countries was therefore substantial, at 56 percentage points.
+    </div>
+
+    <p style="color:var(--sub);font-size:.85rem;margin-top:.5rem"><em>Word count: 162 words</em></p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔍 Why This Scores Well</div>
+    <table>
+      <tr><th>Feature</th><th>Example from Essay</th></tr>
+      <tr><td>Clear grouping strategy</td><td>Body 1 = top 3 countries | Body 2 = bottom 3 countries</td></tr>
+      <tr><td>Variety of reporting verbs</td><td>recorded, came in, accounted for, stood at, fell below</td></tr>
+      <tr><td>Quantifying the gap</td><td>"56 percentage points" / "less than a third"</td></tr>
+      <tr><td>Linking language</td><td>"In contrast," "followed by," "while"</td></tr>
+      <tr><td>Overview with no numbers</td><td>"considerable differences" / "highest" / "lowest"</td></tr>
+    </table>
+  </div>
+
+  <!-- REBUILDING EXERCISES -->
+  <div class="ex-header">✏️ Rebuilding 1 — Paragraph Order</div>
+  <div class="ex-body">
+    <p style="margin-bottom:.75rem;color:var(--sub)">Number the four paragraphs 1–4 in the correct order.</p>
+    <div class="ord-row"><input type="number" id="b1r1"> <span>In contrast, the remaining three countries fell below 50%. France accounted for 45%...</span></div>
+    <div class="ord-row"><input type="number" id="b1r2"> <span>The bar chart compares the proportion of adults who exercise on a regular basis...</span></div>
+    <div class="ord-row"><input type="number" id="b1r3"> <span>The UK had the greatest proportion of regularly exercising adults, at 78%...</span></div>
+    <div class="ord-row"><input type="number" id="b1r4"> <span>Overall, there were considerable differences in exercise rates between the six nations...</span></div>
+    <button class="btn-check" onclick="chkOrd(['b1r1','b1r2','b1r3','b1r4'],[4,1,3,2],'b1rFb')">Check Order</button>
+    <div class="feedback" id="b1rFb"></div>
+  </div>
+
+  <div class="ex-header">✏️ Rebuilding 2 — Gap Fill (Body 2)</div>
+  <div class="ex-body">
+    <div class="model-box" style="line-height:2.4">
+      In <input type="text" id="bg1" placeholder="...">, the remaining three countries fell <input type="text" id="bg2" placeholder="..."> 50%.
+      France <input type="text" id="bg3" placeholder="..."> for 45% of adults exercising regularly, while Brazil's figure
+      <input type="text" id="bg4" placeholder="..."> at 30%. India recorded the <input type="text" id="bg5" placeholder="..."> proportion
+      at just 22%, which was less than a third of the UK's figure.
+    </div>
+    <button class="btn-check" onclick="chkGap(['bg1','bg2','bg3','bg4','bg5'],['contrast','below','accounted','stood','lowest'],'bg1Fb')">Check</button>
+    <div class="feedback" id="bg1Fb"></div>
+    <div class="green-box" style="margin-top:.7rem"><strong>Word bank:</strong> contrast · below · accounted · stood · lowest</div>
+  </div>
+
+  <div class="ex-header">✏️ Rebuilding 3 — Write From Memory</div>
+  <div class="ex-body">
+    <p style="color:var(--sub);margin-bottom:.7rem">Without looking at the model, write the full essay from memory using the chart data above. Aim for 150–170 words.</p>
+    <textarea class="ans" style="min-height:200px" placeholder="Introduction:&#10;&#10;Overview:&#10;&#10;Body 1:&#10;&#10;Body 2:"></textarea>
+    <button class="btn-reveal" onclick="rev('b1model')">Show Model Again</button>
+    <div class="answer-reveal" id="b1model">
+      ✅ <strong>Model:</strong><br><br>
+      <em>Introduction:</em> The bar chart compares the proportion of adults who exercise on a regular basis across six countries in 2022.<br><br>
+      <em>Overview:</em> Overall, there were considerable differences in exercise rates. The UK recorded the highest percentage, while India had the lowest by a significant margin.<br><br>
+      <em>Body 1:</em> The UK had the greatest proportion at 78%. The USA came second with 65%, followed by Japan at 54%. All three exceeded 50%.<br><br>
+      <em>Body 2:</em> In contrast, France stood at 45%, Brazil at 30%, and India at just 22% — less than a third of the UK figure. The gap was 56 percentage points.
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════
+     S4 — MODEL: PIE CHART
+═══════════════════════════════════════════ -->
+<div class="section" id="s4">
+
+  <div class="card">
+    <div class="card-title">🥧 The Charts — Study These First</div>
+
+    <div class="chart-wrap">
+      <svg viewBox="0 0 560 240" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,sans-serif">
+        <!-- PIE 1: 2010 -->
+        <text x="135" y="18" text-anchor="middle" font-weight="700" font-size="13" fill="#2ecc71">2010</text>
+        <!-- Transport 38% (green) 0→136.8° -->
+        <path d="M135,120 L135,25 A95,95 0 0,1 214,167 Z" fill="#2ecc71"/>
+        <!-- Food 26% (blue) 136.8→230.4° -->
+        <path d="M135,120 L214,167 A95,95 0 0,1 60,185 Z" fill="#3498db"/>
+        <!-- Housing 22% (purple) 230.4→309.6° -->
+        <path d="M135,120 L60,185 A95,95 0 0,1 74,46 Z" fill="#8e44ad"/>
+        <!-- Entertainment 14% (orange) 309.6→360° -->
+        <path d="M135,120 L74,46 A95,95 0 0,1 135,25 Z" fill="#e67e22"/>
+        <!-- labels -->
+        <text x="170" y="80" font-size="11" fill="#fff" font-weight="700">Transport</text>
+        <text x="173" y="93" font-size="11" fill="#fff" font-weight="700">38%</text>
+        <text x="105" y="190" font-size="11" fill="#fff" font-weight="700">Food 26%</text>
+        <text x="68" y="130" font-size="11" fill="#fff" font-weight="700">Housing</text>
+        <text x="72" y="143" font-size="11" fill="#fff" font-weight="700">22%</text>
+        <text x="120" y="62" font-size="11" fill="#e67e22" font-weight="700">Ent. 14%</text>
+
+        <!-- PIE 2: 2022 -->
+        <text x="415" y="18" text-anchor="middle" font-weight="700" font-size="13" fill="#2ecc71">2022</text>
+        <!-- Transport 30% 0→108° -->
+        <path d="M415,120 L415,25 A95,95 0 0,1 505,150 Z" fill="#2ecc71"/>
+        <!-- Food 30% 108→216° -->
+        <path d="M415,120 L505,150 A95,95 0 0,1 318,167 Z" fill="#3498db"/>
+        <!-- Housing 28% 216→316.8° -->
+        <path d="M415,120 L318,167 A95,95 0 0,1 348,34 Z" fill="#8e44ad"/>
+        <!-- Entertainment 12% 316.8→360° -->
+        <path d="M415,120 L348,34 A95,95 0 0,1 415,25 Z" fill="#e67e22"/>
+        <!-- labels -->
+        <text x="453" y="95" font-size="11" fill="#fff" font-weight="700">Transport</text>
+        <text x="459" y="108" font-size="11" fill="#fff" font-weight="700">30%</text>
+        <text x="368" y="185" font-size="11" fill="#fff" font-weight="700">Food 30%</text>
+        <text x="333" y="120" font-size="11" fill="#fff" font-weight="700">Housing</text>
+        <text x="337" y="133" font-size="11" fill="#fff" font-weight="700">28%</text>
+        <text x="394" y="55" font-size="11" fill="#e67e22" font-weight="700">Ent. 12%</text>
+
+        <text x="280" y="228" text-anchor="middle" font-size="12" font-weight="700" fill="#555">Household Spending by Category (2010 vs 2022)</text>
+      </svg>
+    </div>
+
+    <div class="yellow-box">
+      <strong>Task:</strong> The pie charts show the proportion of household spending in four categories in 2010 and 2022. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">✅ Model Answer — Band 6.5–7.0</div>
+
+    <div class="model-box">
+      <strong>Introduction:</strong><br>
+      The pie charts illustrate how household expenditure was distributed across four categories in 2010 and 2022.
+    </div>
+    <div class="model-box">
+      <strong>Overview:</strong><br>
+      Overall, transport was the dominant category in both years, although its share declined over the period. The most notable change was the growth of food spending, which rose to become equal with transport by 2022.
+    </div>
+    <div class="model-box">
+      <strong>Body Paragraph 1 — 2010:</strong><br>
+      In 2010, transport accounted for the largest share of household spending at 38%, which was considerably more than any other category. Food represented the second largest proportion at 26%, followed by housing at 22%. Entertainment made up the smallest segment at just 14%, less than half the transport figure.
+    </div>
+    <div class="model-box">
+      <strong>Body Paragraph 2 — 2022:</strong><br>
+      By 2022, spending patterns had shifted noticeably. Transport's share fell to 30%, while food rose to 30% as well, making the two categories equal for the first time. Housing also increased slightly to 28%, narrowing the gap considerably between the three largest categories. Entertainment, however, remained the smallest at 12%, a slight decline from 2010.
+    </div>
+
+    <p style="color:var(--sub);font-size:.85rem;margin-top:.5rem"><em>Word count: 168 words</em></p>
+  </div>
+
+  <!-- REBUILDING -->
+  <div class="ex-header">✏️ Rebuilding 1 — Sentence Scramble (Overview)</div>
+  <div class="ex-body">
+    <p style="margin-bottom:.75rem;color:var(--sub)">Number these overview sentences 1–3 in the correct order.</p>
+    <div class="ord-row"><input type="number" id="pc1"> <span>The most notable change was the growth of food spending, which rose to become equal with transport by 2022.</span></div>
+    <div class="ord-row"><input type="number" id="pc2"> <span>Overall, transport was the dominant category in both years, although its share declined over the period.</span></div>
+    <div class="ord-row"><input type="number" id="pc3"> <span>Entertainment remained the smallest segment throughout.</span></div>
+    <button class="btn-check" onclick="chkOrd(['pc1','pc2','pc3'],[2,1,3],'pcFb')">Check Order</button>
+    <div class="feedback" id="pcFb"></div>
+  </div>
+
+  <div class="ex-header">✏️ Rebuilding 2 — Gap Fill (Body 1)</div>
+  <div class="ex-body">
+    <div class="model-box" style="line-height:2.4">
+      In 2010, transport <input type="text" id="pg1" placeholder="..."> for the largest share at 38%, which was
+      considerably more than any <input type="text" id="pg2" placeholder="..."> category. Food <input type="text" id="pg3" placeholder="...">
+      the second largest <input type="text" id="pg4" placeholder="..."> at 26%, followed by housing at 22%. Entertainment
+      made <input type="text" id="pg5" placeholder="..."> the smallest segment at just 14%.
+    </div>
+    <button class="btn-check" onclick="chkGap(['pg1','pg2','pg3','pg4','pg5'],['accounted','other','represented','proportion','up'],'pg1Fb')">Check</button>
+    <div class="feedback" id="pg1Fb"></div>
+    <div class="green-box" style="margin-top:.7rem"><strong>Word bank:</strong> accounted · other · represented · proportion · up</div>
+  </div>
+
+  <div class="ex-header">✏️ Rebuilding 3 — Write From Memory</div>
+  <div class="ex-body">
+    <textarea class="ans" style="min-height:200px" placeholder="Use the two pie charts above. Write your full response..."></textarea>
+    <button class="btn-reveal" onclick="rev('pcModel')">Show Model Again</button>
+    <div class="answer-reveal" id="pcModel">
+      ✅ Check your response covers: dominant category in both years, transport declining, food rising to equal transport, housing increasing, entertainment the smallest throughout.
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════
+     S5 — MODEL: TABLE
+═══════════════════════════════════════════ -->
+<div class="section" id="s5">
+
+  <div class="card">
+    <div class="card-title">📋 The Table — Study This First</div>
+
+    <div class="chart-wrap">
+      <table style="text-align:center">
+        <tr><th>Country</th><th>Life Expectancy (years)</th><th>GDP per capita ($)</th><th>Hospital beds per 1,000</th></tr>
+        <tr><td>Norway</td><td>82.8</td><td>89,000</td><td>3.5</td></tr>
+        <tr><td>USA</td><td>78.5</td><td>63,000</td><td>2.8</td></tr>
+        <tr><td>China</td><td>77.1</td><td>12,000</td><td>4.3</td></tr>
+        <tr><td>Brazil</td><td>75.9</td><td>8,700</td><td>2.2</td></tr>
+        <tr><td>Nigeria</td><td>54.3</td><td>2,100</td><td>0.5</td></tr>
+      </table>
+    </div>
+
+    <div class="yellow-box">
+      <strong>Task:</strong> The table gives information about five countries in terms of life expectancy, GDP per capita and hospital beds per 1,000 people. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">✅ Model Answer — Band 6.5–7.0</div>
+
+    <div class="model-box">
+      <strong>Introduction:</strong><br>
+      The table provides data on three health and economic indicators — life expectancy, GDP per capita, and hospital beds per 1,000 people — across five nations.
+    </div>
+    <div class="model-box">
+      <strong>Overview:</strong><br>
+      Overall, a clear pattern emerges: wealthier nations tend to have higher life expectancy and better healthcare provision, with Nigeria standing out as a significant exception to the general pattern in terms of hospital beds.
+    </div>
+    <div class="model-box">
+      <strong>Body Paragraph 1 — Norway & USA:</strong><br>
+      Norway recorded the highest life expectancy at 82.8 years and the greatest GDP per capita at $89,000 — significantly more than any other country. The USA followed with a life expectancy of 78.5 years and a GDP of $63,000, though its hospital beds figure of 2.8 per 1,000 was below Norway's 3.5.
+    </div>
+    <div class="model-box">
+      <strong>Body Paragraph 2 — China, Brazil & Nigeria:</strong><br>
+      China, Brazil, and Nigeria all had considerably lower GDP figures, ranging from $12,000 down to just $2,100. Life expectancy followed a similar declining pattern, from 77.1 years in China to 75.9 in Brazil, falling dramatically to 54.3 in Nigeria. Interestingly, China had the highest hospital bed ratio at 4.3, despite its relatively modest GDP, while Nigeria's figure of just 0.5 was by far the lowest of all five countries.
+    </div>
+
+    <p style="color:var(--sub);font-size:.85rem;margin-top:.5rem"><em>Word count: 174 words</em></p>
+  </div>
+
+  <!-- REBUILDING -->
+  <div class="ex-header">✏️ Rebuilding 1 — Paragraph Order</div>
+  <div class="ex-body">
+    <div class="ord-row"><input type="number" id="tr1"> <span>China, Brazil, and Nigeria all had considerably lower GDP figures, ranging from $12,000 down to just $2,100...</span></div>
+    <div class="ord-row"><input type="number" id="tr2"> <span>The table provides data on three health and economic indicators across five nations.</span></div>
+    <div class="ord-row"><input type="number" id="tr3"> <span>Norway recorded the highest life expectancy at 82.8 years and the greatest GDP at $89,000...</span></div>
+    <div class="ord-row"><input type="number" id="tr4"> <span>Overall, a clear pattern emerges: wealthier nations tend to have higher life expectancy...</span></div>
+    <button class="btn-check" onclick="chkOrd(['tr1','tr2','tr3','tr4'],[4,1,3,2],'trFb')">Check Order</button>
+    <div class="feedback" id="trFb"></div>
+  </div>
+
+  <div class="ex-header">✏️ Rebuilding 2 — Gap Fill (Body 1)</div>
+  <div class="ex-body">
+    <div class="model-box" style="line-height:2.4">
+      Norway <input type="text" id="tg1" placeholder="..."> the highest life expectancy at 82.8 years and the
+      greatest GDP per capita at $89,000 — <input type="text" id="tg2" placeholder="..."> more than any other country.
+      The USA <input type="text" id="tg3" placeholder="..."> with a life expectancy of 78.5 years and a GDP of $63,000,
+      <input type="text" id="tg4" placeholder="..."> its hospital beds figure of 2.8 was below Norway's <input type="text" id="tg5" placeholder="..."> 3.5.
+    </div>
+    <button class="btn-check" onclick="chkGap(['tg1','tg2','tg3','tg4','tg5'],['recorded','significantly','followed','though','of'],'tg1Fb')">Check</button>
+    <div class="feedback" id="tg1Fb"></div>
+    <div class="green-box" style="margin-top:.7rem"><strong>Word bank:</strong> recorded · significantly · followed · though · of</div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════
+     S6 — PRACTICE ZONE
+═══════════════════════════════════════════ -->
+<div class="section" id="s6">
+
+  <!-- EX 1: MCQ VOCAB -->
+  <div class="ex-header">✏️ Exercise 1 — Choose the Right Word</div>
+  <div class="ex-body">
+    <p style="margin-bottom:.75rem;color:var(--sub)">Choose the best option for each sentence.</p>
+
+    <div class="ex-q" id="pz1">
+      <p>1. The USA ________ 45% of total energy consumption.</p>
+      <ul class="opt-list">
+        <li onclick="mcPick(this,'pz1',false)">A. stood</li>
+        <li onclick="mcPick(this,'pz1',true)">B. accounted for</li>
+        <li onclick="mcPick(this,'pz1',false)">C. fell</li>
+      </ul>
+    </div>
+
+    <div class="ex-q" id="pz2">
+      <p>2. Transport was ________ higher than entertainment, at 38% compared to 14%.</p>
+      <ul class="opt-list">
+        <li onclick="mcPick(this,'pz2',false)">A. a lot</li>
+        <li onclick="mcPick(this,'pz2',true)">B. considerably</li>
+        <li onclick="mcPick(this,'pz2',false)">C. very much</li>
+      </ul>
+    </div>
+
+    <div class="ex-q" id="pz3">
+      <p>3. Food and transport ________ similar proportions in 2022, both at 30%.</p>
+      <ul class="opt-list">
+        <li onclick="mcPick(this,'pz3',false)">A. compared</li>
+        <li onclick="mcPick(this,'pz3',true)">B. represented</li>
+        <li onclick="mcPick(this,'pz3',false)">C. resulted</li>
+      </ul>
+    </div>
+
+    <div class="ex-q" id="pz4">
+      <p>4. Norway had the highest GDP, while Nigeria's figure ________ at just $2,100.</p>
+      <ul class="opt-list">
+        <li onclick="mcPick(this,'pz4',true)">A. stood</li>
+        <li onclick="mcPick(this,'pz4',false)">B. showed</li>
+        <li onclick="mcPick(this,'pz4',false)">C. counted</li>
+      </ul>
+    </div>
+
+    <div class="ex-q" id="pz5">
+      <p>5. India recorded ________ proportion of regular exercisers at only 22%.</p>
+      <ul class="opt-list">
+        <li onclick="mcPick(this,'pz5',false)">A. a small number</li>
+        <li onclick="mcPick(this,'pz5',true)">B. the lowest</li>
+        <li onclick="mcPick(this,'pz5',false)">C. a less</li>
+      </ul>
+    </div>
+
+    <div class="ex-q" id="pz6">
+      <p>6. ________ France and Spain showed similar levels of tourism income.</p>
+      <ul class="opt-list">
+        <li onclick="mcPick(this,'pz6',false)">A. However</li>
+        <li onclick="mcPick(this,'pz6',true)">B. Both</li>
+        <li onclick="mcPick(this,'pz6',false)">C. Despite</li>
+      </ul>
+    </div>
+
+    <div class="ex-q" id="pz7">
+      <p>7. The UK had by far ________ percentage of regular exercisers.</p>
+      <ul class="opt-list">
+        <li onclick="mcPick(this,'pz7',true)">A. the highest</li>
+        <li onclick="mcPick(this,'pz7',false)">B. most high</li>
+        <li onclick="mcPick(this,'pz7',false)">C. the most highest</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- EX 2: ERROR CORRECTION -->
+  <div class="ex-header">✏️ Exercise 2 — Error Correction</div>
+  <div class="ex-body">
+    <p style="margin-bottom:.75rem;color:var(--sub)">Each sentence has ONE error. Find and correct it.</p>
+
+    <div class="ex-q">
+      <p>1. "Transport accounted for 38%, which is considerable more than entertainment at 14%."</p>
+      <textarea class="ans" placeholder="Correction..."></textarea>
+      <button class="btn-reveal" onclick="rev('ec1')">Show Answer</button>
+      <div class="answer-reveal" id="ec1">✅ "considerably more" (adverb needed, not adjective)</div>
+    </div>
+
+    <div class="ex-q">
+      <p>2. "Overall, the UK had 78% and India had 22%." (This is an overview sentence.)</p>
+      <textarea class="ans" placeholder="What's wrong and how do you fix it?"></textarea>
+      <button class="btn-reveal" onclick="rev('ec2')">Show Answer</button>
+      <div class="answer-reveal" id="ec2">✅ Overviews must NOT contain specific numbers. Rewrite as: "Overall, the UK recorded the highest proportion of regular exercisers, while India had the lowest."</div>
+    </div>
+
+    <div class="ex-q">
+      <p>3. "In my opinion, the UK is the healthiest country."</p>
+      <textarea class="ans" placeholder="What's wrong?"></textarea>
+      <button class="btn-reveal" onclick="rev('ec3')">Show Answer</button>
+      <div class="answer-reveal" id="ec3">✅ Never give opinions in Task 1. Delete this sentence entirely and replace with data description only.</div>
+    </div>
+
+    <div class="ex-q">
+      <p>4. "Norway had the most highest life expectancy at 82.8 years."</p>
+      <textarea class="ans" placeholder="Correction..."></textarea>
+      <button class="btn-reveal" onclick="rev('ec4')">Show Answer</button>
+      <div class="answer-reveal" id="ec4">✅ "Norway had the highest life expectancy..." (Never use "most" + superlative together)</div>
+    </div>
+
+    <div class="ex-q">
+      <p>5. "There is 45% for France and 30% for Brazil."</p>
+      <textarea class="ans" placeholder="Correction..."></textarea>
+      <button class="btn-reveal" onclick="rev('ec5')">Show Answer</button>
+      <div class="answer-reveal" id="ec5">✅ "France accounted for 45% while Brazil stood at 30%." (Use proper reporting verbs, not "there is")</div>
+    </div>
+  </div>
+
+  <!-- EX 3: GAP FILL OVERVIEW -->
+  <div class="ex-header">✏️ Exercise 3 — Write the Overview</div>
+  <div class="ex-body">
+    <p style="margin-bottom:.75rem;color:var(--sub)">Complete the overview using ONE word per gap. Use the bar chart data (exercise rates).</p>
+    <div class="model-box" style="line-height:2.4">
+      Overall, there were <input type="text" id="ov1" placeholder="..."> differences in exercise rates between the six nations.
+      The UK <input type="text" id="ov2" placeholder="..."> the highest percentage, while India had the
+      <input type="text" id="ov3" placeholder="..."> figure by a <input type="text" id="ov4" placeholder="..."> margin.
+      In general, the European and North American countries <input type="text" id="ov5" placeholder="..."> outperformed the others.
+    </div>
+    <button class="btn-check" onclick="chkGap(['ov1','ov2','ov3','ov4','ov5'],['considerable','recorded','lowest','significant','significantly'],'ovFb')">Check</button>
+    <div class="feedback" id="ovFb"></div>
+    <div class="green-box" style="margin-top:.7rem"><strong>Word bank:</strong> considerable · recorded · lowest · significant · significantly</div>
+  </div>
+
+  <!-- EX 4: SENTENCE BUILDING -->
+  <div class="ex-header">✏️ Exercise 4 — Build Comparison Sentences</div>
+  <div class="ex-body">
+    <p style="margin-bottom:.75rem;color:var(--sub)">Use the words to build complete comparison sentences. Add small words where needed.</p>
+
+    <div class="ex-q">
+      <p>1. UK (78%) / considerably / higher / India (22%)</p>
+      <textarea class="ans" placeholder="The UK's..."></textarea>
+      <button class="btn-reveal" onclick="rev('sb1')">Show Sample</button>
+      <div class="answer-reveal" id="sb1">✅ "The UK's exercise rate was considerably higher than India's, at 78% compared to 22%."</div>
+    </div>
+
+    <div class="ex-q">
+      <p>2. Transport / dominant / both years / although / share / decline</p>
+      <textarea class="ans" placeholder="Transport was..."></textarea>
+      <button class="btn-reveal" onclick="rev('sb2')">Show Sample</button>
+      <div class="answer-reveal" id="sb2">✅ "Transport was the dominant category in both years, although its share declined between 2010 and 2022."</div>
+    </div>
+
+    <div class="ex-q">
+      <p>3. Norway / GDP / $89,000 / significantly / more / Brazil / $8,700</p>
+      <textarea class="ans" placeholder="Norway's..."></textarea>
+      <button class="btn-reveal" onclick="rev('sb3')">Show Sample</button>
+      <div class="answer-reveal" id="sb3">✅ "Norway's GDP per capita stood at $89,000, significantly more than Brazil's figure of $8,700."</div>
+    </div>
+
+    <div class="ex-q">
+      <p>4. Food / rise / equal / transport / both / 30% / 2022</p>
+      <textarea class="ans" placeholder="By 2022..."></textarea>
+      <button class="btn-reveal" onclick="rev('sb4')">Show Sample</button>
+      <div class="answer-reveal" id="sb4">✅ "By 2022, food had risen to become equal with transport, both accounting for 30%."</div>
+    </div>
+  </div>
+
+  <!-- EX 5: PARAPHRASING INTRO -->
+  <div class="ex-header">✏️ Exercise 5 — Paraphrase These Introductions</div>
+  <div class="ex-body">
+    <p style="margin-bottom:.75rem;color:var(--sub)">Rewrite each introduction WITHOUT copying the original words.</p>
+
+    <div class="ex-q">
+      <p>Original: "The bar chart shows the percentage of adults exercising regularly in six countries in 2022."</p>
+      <textarea class="ans" placeholder="The bar chart compares..."></textarea>
+      <button class="btn-reveal" onclick="rev('pi1')">Show Sample</button>
+      <div class="answer-reveal" id="pi1">✅ "The bar chart illustrates the proportion of the adult population who exercise on a regular basis across six nations in 2022."</div>
+    </div>
+
+    <div class="ex-q">
+      <p>Original: "The pie charts show how households spend their money in 2010 and 2022."</p>
+      <textarea class="ans" placeholder="The pie charts compare..."></textarea>
+      <button class="btn-reveal" onclick="rev('pi2')">Show Sample</button>
+      <div class="answer-reveal" id="pi2">✅ "The two pie charts compare the distribution of household expenditure across different categories in 2010 and 2022."</div>
+    </div>
+
+    <div class="ex-q">
+      <p>Original: "The table gives information about life expectancy, GDP and hospital beds in five countries."</p>
+      <textarea class="ans" placeholder="The table provides data on..."></textarea>
+      <button class="btn-reveal" onclick="rev('pi3')">Show Sample</button>
+      <div class="answer-reveal" id="pi3">✅ "The table provides data on three key indicators — longevity, economic output per head, and healthcare capacity — across five different nations."</div>
+    </div>
+  </div>
+
+  <!-- EX 6: MATCH FUNCTION TO LINKER -->
+  <div class="ex-header">✏️ Exercise 6 — Linking Words: Match the Function</div>
+  <div class="ex-body">
+    <p style="margin-bottom:.75rem;color:var(--sub)">Match each linking phrase (1–6) with its function (A–F).</p>
+    <table>
+      <tr><th>Phrase</th><th>Your Answer</th><th>Functions</th></tr>
+      <tr><td>1. In contrast</td><td><input type="text" id="lk1" style="width:50px"></td><td rowspan="6" style="vertical-align:top;padding-top:.75rem">
+        <strong>A.</strong> Moving to the next topic<br>
+        <strong>B.</strong> Showing a similarity<br>
+        <strong>C.</strong> Adding extra information<br>
+        <strong>D.</strong> Showing a difference<br>
+        <strong>E.</strong> Showing something surprising<br>
+        <strong>F.</strong> Giving a general pattern
+      </td></tr>
+      <tr><td>2. Furthermore</td><td><input type="text" id="lk2" style="width:50px"></td></tr>
+      <tr><td>3. Similarly</td><td><input type="text" id="lk3" style="width:50px"></td></tr>
+      <tr><td>4. Turning to</td><td><input type="text" id="lk4" style="width:50px"></td></tr>
+      <tr><td>5. Interestingly</td><td><input type="text" id="lk5" style="width:50px"></td></tr>
+      <tr><td>6. Overall</td><td><input type="text" id="lk6" style="width:50px"></td></tr>
+    </table>
+    <button class="btn-check" onclick="chkLinkers()">Check Answers</button>
+    <div class="feedback" id="lkFb"></div>
+  </div>
+
+  <!-- EX 7: FULL RESPONSE PRACTICE -->
+  <div class="ex-header">✏️ Exercise 7 — Write a Full Response</div>
+  <div class="ex-body">
+    <div class="yellow-box" style="margin-bottom:.75rem">
+      <strong>Task:</strong> The table below shows data on weekly screen time, average sleep hours, and physical activity (hours/week) for four age groups in 2023.
+      <table style="margin-top:.75rem;text-align:center">
+        <tr><th>Age Group</th><th>Screen Time (hrs/wk)</th><th>Sleep (hrs/night)</th><th>Physical Activity (hrs/wk)</th></tr>
+        <tr><td>18–25</td><td>42</td><td>7.1</td><td>3.2</td></tr>
+        <tr><td>26–40</td><td>35</td><td>7.4</td><td>3.8</td></tr>
+        <tr><td>41–60</td><td>28</td><td>7.8</td><td>4.5</td></tr>
+        <tr><td>61+</td><td>18</td><td>8.2</td><td>2.9</td></tr>
+      </table>
+    </div>
+    <p style="color:var(--sub);margin-bottom:.5rem;font-size:.88rem">Write your full response below (aim for 155–175 words). Plan first!</p>
+    <textarea class="ans" style="min-height:230px" placeholder="Introduction:&#10;&#10;Overview (no numbers!):&#10;&#10;Body 1:&#10;&#10;Body 2:"></textarea>
+    <button class="btn-reveal" onclick="rev('ex7model')">Show Sample Answer</button>
+    <div class="answer-reveal" id="ex7model">
+      ✅ <strong>Sample Answer (168 words):</strong><br><br>
+      The table provides data on three lifestyle indicators — screen time, sleep, and physical activity — for four age groups in 2023.<br><br>
+      Overall, screen time clearly decreases with age, while sleep duration shows the opposite trend. The 18–25 group had the highest screen time, while the 61+ group recorded the most sleep. Physical activity peaked in the 41–60 group.<br><br>
+      The youngest group, aged 18–25, spent the most time on screens at 42 hours per week, considerably more than all other groups. They also had the shortest nightly sleep at 7.1 hours and the second lowest physical activity at 3.2 hours. The 26–40 group showed a moderate pattern, with 35 hours of screen time, 7.4 hours of sleep, and 3.8 hours of activity.<br><br>
+      In contrast, the 41–60 age group had notably less screen time at 28 hours and the highest physical activity at 4.5 hours per week. The 61+ group used screens the least at just 18 hours and slept the most at 8.2 hours, although their physical activity was the lowest at 2.9 hours.
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════
+     S7 — CHECKLIST
+═══════════════════════════════════════════ -->
+<div class="section" id="s7">
+
+  <div class="card">
+    <div class="card-title">✅ Pre-Submission Checklist</div>
+
+    <p style="color:var(--sub);margin-bottom:1rem;font-size:.9rem">Go through every point before you finish. Tick each one mentally.</p>
+
+    <div class="card-title" style="font-size:1rem;margin-top:.5rem;color:var(--accent2)">📐 Structure</div>
+    <ul class="checklist">
+      <li>My response has all four parts: Introduction, Overview, Body 1, Body 2</li>
+      <li>My introduction paraphrases the task — I did NOT copy it</li>
+      <li>My overview identifies the main pattern with NO specific numbers</li>
+      <li>My body paragraphs group similar data together logically</li>
+      <li>I have written at least 150 words</li>
+    </ul>
+
+    <div class="card-title" style="font-size:1rem;margin-top:1rem;color:var(--accent2)">📝 Vocabulary</div>
+    <ul class="checklist">
+      <li>I used varied reporting verbs (accounted for, stood at, recorded, represented)</li>
+      <li>I used comparison language (higher than, by far the highest, considerably more)</li>
+      <li>I used proportion phrases for pie charts (the majority, a significant share)</li>
+      <li>I did NOT repeat the same word more than twice in a paragraph</li>
+    </ul>
+
+    <div class="card-title" style="font-size:1rem;margin-top:1rem;color:var(--accent2)">🔧 Grammar</div>
+    <ul class="checklist">
+      <li>I used the correct tense (past for past data, present for general/current)</li>
+      <li>I used comparative forms correctly (more, higher than — NOT more higher)</li>
+      <li>I checked subject-verb agreement (Norway has / countries have)</li>
+      <li>I did NOT use "most + superlative" together (NOT "most highest")</li>
+    </ul>
+
+    <div class="card-title" style="font-size:1rem;margin-top:1rem;color:var(--accent2)">📊 Content</div>
+    <ul class="checklist">
+      <li>I selected key data — not every single number</li>
+      <li>I identified the highest AND lowest figures</li>
+      <li>I made at least two direct comparisons</li>
+      <li>I did NOT give my opinion or explain why the data is the way it is</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⚡ Quick Reference — Essential Phrases</div>
+    <div class="vgrid">
+      <div class="vcard">
+        <strong>Reporting Values</strong>
+        <span>stood at</span>
+        <span>accounted for</span>
+        <span>represented</span>
+        <span>recorded</span>
+        <span>amounted to</span>
+      </div>
+      <div class="vcard">
+        <strong>Comparison</strong>
+        <span>higher/lower than</span>
+        <span>by far the highest</span>
+        <span>the second largest</span>
+        <span>considerably more</span>
+        <span>slightly less</span>
+      </div>
+      <div class="vcard">
+        <strong>Proportions</strong>
+        <span>the majority</span>
+        <span>more than half</span>
+        <span>a significant share</span>
+        <span>a small fraction</span>
+        <span>roughly a quarter</span>
+      </div>
+      <div class="vcard">
+        <strong>Overview Openers</strong>
+        <span>Overall, ...</span>
+        <span>In general, ...</span>
+        <span>A clear pattern emerges...</span>
+        <span>The most notable feature...</span>
+      </div>
+      <div class="vcard">
+        <strong>Body Transitions</strong>
+        <span>In contrast, ...</span>
+        <span>Similarly, ...</span>
+        <span>Turning to...</span>
+        <span>Furthermore, ...</span>
+        <span>Interestingly, ...</span>
+      </div>
+      <div class="vcard">
+        <strong>Grouping</strong>
+        <span>followed by</span>
+        <span>with the exception of</span>
+        <span>all of which</span>
+        <span>ranging from...to</span>
+        <span>the remaining...</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</div><!-- end .wrap -->
+<button class="scroll-top" id="scrollBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+/* THEME */
+function toggleTheme(){
+  const h=document.documentElement;
+  const t=h.getAttribute('data-theme')==='dark'?'light':'dark';
+  h.setAttribute('data-theme',t);
+  localStorage.setItem('ielts-comp-theme',t);
+}
+(function(){
+  const t=localStorage.getItem('ielts-comp-theme')||'light';
+  document.documentElement.setAttribute('data-theme',t);
+})();
+
+/* NAV */
+function show(i){
+  document.querySelectorAll('.section').forEach((s,j)=>s.classList.toggle('active',i===j));
+  document.querySelectorAll('.nav-btn').forEach((b,j)=>b.classList.toggle('active',i===j));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* SCROLL TOP */
+window.addEventListener('scroll',()=>{
+  document.getElementById('scrollBtn').classList.toggle('show',scrollY>300);
+});
+
+/* MC PICK */
+function mcPick(el,id,correct){
+  const q=document.getElementById(id);
+  q.querySelectorAll('li').forEach(li=>li.style.pointerEvents='none');
+  el.classList.add(correct?'correct':'wrong');
+  if(!correct){
+    q.querySelectorAll('li').forEach(li=>{
+      if((li.getAttribute('onclick')||'').includes(',true)'))li.classList.add('correct');
+    });
+  }
+}
+
+/* REVEAL */
+function rev(id){document.getElementById(id).classList.toggle('show')}
+
+/* CHECK ORDER */
+function chkOrd(ids,corrects,fbId){
+  let sc=0;
+  ids.forEach((id,i)=>{
+    const v=parseInt(document.getElementById(id).value);
+    const ok=v===corrects[i];
+    document.getElementById(id).style.borderColor=ok?'var(--green)':'var(--red)';
+    if(ok)sc++;
+  });
+  const fb=document.getElementById(fbId);
+  fb.className='feedback show '+(sc===ids.length?'ok':'bad');
+  fb.textContent=sc===ids.length?'✅ Perfect order!':
+    `${sc}/${ids.length} correct. Correct order: Introduction → Overview → Body 1 → Body 2`;
+}
+
+/* CHECK GAP */
+function chkGap(ids,answers,fbId){
+  let sc=0;
+  ids.forEach((id,i)=>{
+    const v=(document.getElementById(id).value||'').trim().toLowerCase();
+    const ok=Array.isArray(answers[i])?answers[i].includes(v):v===answers[i];
+    document.getElementById(id).style.borderColor=ok?'var(--green)':'var(--red)';
+    if(ok)sc++;
+  });
+  const fb=document.getElementById(fbId);
+  fb.className='feedback show '+(sc===ids.length?'ok':'bad');
+  fb.textContent=sc===ids.length?'✅ All correct!':`${sc}/${ids.length} correct. Check the word bank and try again.`;
+}
+
+/* CHECK LINKERS */
+function chkLinkers(){
+  const correct={lk1:'D',lk2:'C',lk3:'B',lk4:'A',lk5:'E',lk6:'F'};
+  let sc=0;
+  Object.keys(correct).forEach(id=>{
+    const v=(document.getElementById(id).value||'').trim().toUpperCase();
+    const ok=v===correct[id];
+    document.getElementById(id).style.borderColor=ok?'var(--green)':'var(--red)';
+    if(ok)sc++;
+  });
+  const fb=document.getElementById('lkFb');
+  fb.className='feedback show '+(sc===6?'ok':'bad');
+  fb.textContent=sc===6?'✅ All 6 correct!':
+    `${sc}/6 correct. Answers: 1-D, 2-C, 3-B, 4-A, 5-E, 6-F`;
+}
+</script>
+</body>
+</html>
